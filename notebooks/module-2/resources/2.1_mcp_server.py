@@ -8,12 +8,14 @@ from typing import Dict, Any
 from requests import get
 
 
+# An MCP server: a small program that offers tools, resources and prompts to any MCP client.
+# 2.1_mcp.ipynb starts this file and talks to it. Each decorator below registers one thing it offers.
 mcp = FastMCP("mcp_server")
 
 tavily_client = TavilyClient()
 
 
-# Tool for searching the web
+# Tool = something the agent can DO (search the web)
 @mcp.tool()
 def search_web(query: str) -> Dict[str, Any]:
     """Search the web for information"""
@@ -23,7 +25,7 @@ def search_web(query: str) -> Dict[str, Any]:
     return results
 
 
-# Resources - provide access to langchain-ai repo files
+# Resource = data the client can READ, found by its address (URI)
 @mcp.resource("github://langchain-ai/langchain-mcp-adapters/main/README.md")
 def github_file():
     """
@@ -38,7 +40,7 @@ def github_file():
         return f"Error: {str(e)}"
 
 
-# Prompt template
+# Prompt = ready-made instructions the client can fetch (used as the system prompt)
 @mcp.prompt()
 def prompt():
     """Analyze data from a langchain-ai repo file with comprehensive insights"""
@@ -57,4 +59,4 @@ def prompt():
     """
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run(transport="stdio")  # talk through stdin/stdout; the client launches this script

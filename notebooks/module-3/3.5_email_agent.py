@@ -60,6 +60,9 @@ def authenticate(email: str, password: str, runtime: ToolRuntime) -> Command:
         )
 
 
+# Same agent as 3.5_email_agent.ipynb. Differences are commented below.
+
+# async here: the LangGraph server runs the agent asynchronously, so this hook must be async too
 @wrap_model_call
 async def dynamic_tool_call(
     request: ModelRequest, handler: Callable[[ModelRequest], ModelResponse]
@@ -74,7 +77,7 @@ async def dynamic_tool_call(
         tools = [authenticate]
 
     request = request.override(tools=tools)
-    return await handler(request)
+    return await handler(request)  # async version of handler(request)
 
 
 authenticated_prompt = "You are a helpful assistant that can check the inbox and send emails."
@@ -92,6 +95,8 @@ def dynamic_prompt_func(request: ModelRequest) -> str:
         return unauthenticated_prompt
 
 
+# No checkpointer: when `langgraph dev` serves this file (see langgraph.json),
+# the server saves each conversation thread for you.
 agent = create_agent(
         "gpt-5-nano",
         tools=[authenticate, check_inbox, send_email],
