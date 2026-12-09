@@ -1,6 +1,8 @@
 # From Notebook to Chat App: How the Email Agent Shows Up in a UI
 
-You run one command, open a link, and your `3.5_email_agent.py` is suddenly a chat app in the browser. This guide explains what is going on: high level first, details after.
+You run one command, open a link, and your [`3.5_email_agent.py`](notebooks/module-3/3.5_email_agent.py) is suddenly a chat app in the browser. This guide explains what is going on: high level first, details after.
+
+> All files mentioned live in [`notebooks/module-3/`](notebooks/module-3/) unless another path is given.
 
 ---
 
@@ -60,7 +62,7 @@ You were already using LangGraph without noticing. Every `create_agent(...)` ret
 
 Run from `notebooks/module-3/`, the command does six things in order:
 
-1. **Reads `langgraph.json`**: the server's instruction sheet:
+1. **Reads [`langgraph.json`](notebooks/module-3/langgraph.json)**: the server's instruction sheet:
    ```json
    {
      "dependencies": ["."],
@@ -147,7 +149,7 @@ sequenceDiagram
 
 ---
 
-## 6. The `agent-chat-ui` folder: what is it for?
+## 6. The [`agent-chat-ui`](notebooks/module-3/agent-chat-ui/) folder: what is it for?
 
 **The instructor didn't write it.** It's a copy of the official open-source project ([github.com/langchain-ai/agent-chat-ui](https://github.com/langchain-ai/agent-chat-ui)), the **same code** that runs at agentchat.vercel.app. It's included so you can see how the dining room is built and run or change your own copy.
 
@@ -186,7 +188,7 @@ That's why `.env.example` says: *"Do NOT prefix `LANGSMITH_API_KEY` with `NEXT_P
 
 ## 7. Other important ideas
 
-- **Any agent works with this UI.** It just needs a `messages` list in its state, and every `create_agent` agent has one. To chat with a different agent, point `"graphs"` in `langgraph.json` at it (`module-1/langgraph.json` does this for the personal chef).
+- **Any agent works with this UI.** It just needs a `messages` list in its state, and every `create_agent` agent has one. To chat with a different agent, point `"graphs"` in `langgraph.json` at it ([`notebooks/module-1/langgraph.json`](notebooks/module-1/langgraph.json) does this for the personal chef).
 - **Studio vs Chat UI.** Both connect to the same server. **Studio** (link printed by `langgraph dev`) is for *developers*: it shows the graph, the state and every step. **Chat UI** is for *users*: just the conversation.
 - **Tracing.** Set `LANGSMITH_TRACING=true` (and your `LANGSMITH_API_KEY`) in `.env`, and every UI conversation shows up at smith.langchain.com with each model call, tool call, token count and time.
 - **`langgraph dev` is for development only.** It runs on your laptop and stops when you close the terminal. For real users you'd deploy the same `langgraph.json` project to LangSmith's hosting (`langgraph deploy`), or run it in Docker yourself (`langgraph up`) and point the UI at that URL.

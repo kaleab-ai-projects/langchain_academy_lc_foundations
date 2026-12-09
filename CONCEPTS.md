@@ -335,7 +335,7 @@ flowchart LR
     H -- "reject" --> B
 ```
 
-Context (the correct login) + state (`authenticated`) + dynamic tools + dynamic prompt + human-in-the-loop, all in one agent. The `.py` version runs the same agent as a server with `langgraph dev`. To see how it becomes a chat app in the browser, read [notebooks/module-3/AGENT_UI_GUIDE.md](notebooks/module-3/AGENT_UI_GUIDE.md).
+Context (the correct login) + state (`authenticated`) + dynamic tools + dynamic prompt + human-in-the-loop, all in one agent. The `.py` version runs the same agent as a server with `langgraph dev`. To see how it becomes a chat app in the browser, read [AGENT_UI_GUIDE.md](AGENT_UI_GUIDE.md).
 
 ---
 

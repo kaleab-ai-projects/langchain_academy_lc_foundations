@@ -8,7 +8,7 @@ This repository is the companion to the course located [HERE](https://academy.la
 
 📘 **New to the ideas?** [CONCEPTS.md](CONCEPTS.md) explains every concept in the course in plain words, with metaphors, small examples and diagrams.
 
-💬 **Running the email agent in a chat UI?** [AGENT_UI_GUIDE.md](notebooks/module-3/AGENT_UI_GUIDE.md) explains how LangChain, LangGraph, LangSmith and Agent Chat UI fit together.
+💬 **Running the email agent in a chat UI?** [AGENT_UI_GUIDE.md](AGENT_UI_GUIDE.md) explains how LangChain, LangGraph, LangSmith and Agent Chat UI fit together.
 
 ---
 
